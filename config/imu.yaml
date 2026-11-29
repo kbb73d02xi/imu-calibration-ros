@@ -3,6 +3,7 @@ imu_calibrate:
     imu_topic: /imu/data_raw
     frame_id: imu_link
     sample_count: 2000
+    gate_window: 50
     output_file: imu_calibration.yaml
 
 imu_apply_calibration:

@@ -11,6 +11,7 @@ def generate_launch_description() -> LaunchDescription:
             DeclareLaunchArgument("imu_topic", default_value="/imu/data_raw"),
             DeclareLaunchArgument("frame_id", default_value="imu_link"),
             DeclareLaunchArgument("sample_count", default_value="2000"),
+            DeclareLaunchArgument("gate_window", default_value="50"),
             DeclareLaunchArgument("output_file", default_value="imu_calibration.yaml"),
             Node(
                 package="imu_calib",
@@ -22,6 +23,7 @@ def generate_launch_description() -> LaunchDescription:
                         "imu_topic": LaunchConfiguration("imu_topic"),
                         "frame_id": LaunchConfiguration("frame_id"),
                         "sample_count": LaunchConfiguration("sample_count"),
+                        "gate_window": LaunchConfiguration("gate_window"),
                         "output_file": LaunchConfiguration("output_file"),
                     }
                 ],
