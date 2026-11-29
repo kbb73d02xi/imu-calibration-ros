@@ -1,0 +1,12 @@
+imu_calibrate:
+  ros__parameters:
+    imu_topic: /imu/data_raw
+    frame_id: imu_link
+    sample_count: 2000
+    output_file: imu_calibration.yaml
+
+imu_apply_calibration:
+  ros__parameters:
+    imu_topic: /imu/data_raw
+    output_topic: /imu/data
+    calibration_file: imu_calibration.yaml
