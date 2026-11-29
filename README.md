@@ -45,7 +45,9 @@ source install/setup.bash
 
 ## Usage
 
-1. Park the robot on a rigid surface, motors disabled, and drive it.
+1. Park the robot on a rigid surface, motors disabled, and drive it. The
+   recorder arms itself only after `gate_window` consecutive quiet samples
+   and restarts the capture if the sensor moves again.
 2. Record a window:
 
    ```bash
@@ -76,6 +78,7 @@ values can be loaded from `config/imu.yaml`.
 
 ```
 imu_calib/calibrator.py        bias and scale estimation, no rclpy
+imu_calib/stationarity.py      stillness gate that arms and restarts capture
 imu_calib/calibrate_node.py    recorder node, writes the YAML
 imu_calib/apply_calibration.py filter node, applies the YAML
 launch/calibrate.launch.py     launch arguments for the recorder
