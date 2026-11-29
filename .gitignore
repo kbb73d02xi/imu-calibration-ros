@@ -1,0 +1,17 @@
+# colcon
+build/
+install/
+log/
+
+# calibration output lives next to the robot config
+/imu_calibration.yaml
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# editors
+.idea/
+.vscode/
